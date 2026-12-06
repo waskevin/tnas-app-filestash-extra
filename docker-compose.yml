@@ -1,8 +1,15 @@
 services:
   app:
     image: docker.io/machines/filestash@sha256:c1a2ad6de5583ecf9b1a21818990f8168ee99516f123c18e2311370c7b0828ba
+    user: "filestash"
     ports:
-      - "8334"
+      - "18334:8334"
     volumes:
-      - /app/data/state
+      - ./data/state:/app/data/state
+    environment:
+      - TZ=Asia/Shanghai
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     restart: unless-stopped
